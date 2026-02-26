@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Creative Universe · ANKIT YADAV</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050508;--card:#11111c;--accent:#ff3c5f;--accent2:#00e5ff;--accent3:#b14fff;--gold:#f5c842;--green:#4cff91;--text:#f0eee8;--muted:#6b6b7b;--border:rgba(255,255,255,.06);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cursor{position:fixed;top:0;left:0;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .15s;mix-blend-mode:difference;}
+#cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid var(--accent2);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .08s;}
+body.c-hover #cursor{width:26px;height:26px;background:var(--accent2);}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");background-size:200px;opacity:.35;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:22px 48px;backdrop-filter:blur(16px);background:rgba(5,5,8,.85);border-bottom:1px solid var(--border);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:4px;background:linear-gradient(90deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent2);transition:width .3s;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{width:100%;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:80px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 60% 40%,rgba(177,79,255,.15) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(255,60,95,.1) 0%,transparent 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:floatOrb 8s ease-in-out infinite;}
+.orb1{width:400px;height:400px;background:rgba(177,79,255,.12);top:-100px;right:-100px;}
+.orb2{width:300px;height:300px;background:rgba(255,60,95,.08);bottom:100px;left:-80px;animation-delay:-3s;}
+.orb3{width:200px;height:200px;background:rgba(0,229,255,.08);top:40%;left:30%;animation-delay:-5s;}
+.hero-tag{font-family:'Space Mono',monospace;font-size:.75rem;color:var(--accent2);letter-spacing:4px;text-transform:uppercase;opacity:0;animation:fadeUp .8s ease forwards .2s;background:rgba(0,229,255,.08);padding:6px 16px;border:1px solid rgba(0,229,255,.2);}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,14vw,12rem);line-height:.9;letter-spacing:2px;text-align:center;margin:20px 0;opacity:0;animation:fadeUp .8s ease forwards .4s;}
+.hero-name .red{color:var(--accent);}
+.hero-name .blue{color:var(--accent2);}
+.hero-sub{font-size:1.1rem;color:var(--muted);text-align:center;max-width:560px;line-height:1.7;opacity:0;animation:fadeUp .8s ease forwards .6s;}
+.hero-cta{margin-top:40px;display:flex;gap:16px;opacity:0;animation:fadeUp .8s ease forwards .8s;}
+.btn{padding:14px 36px;font-family:'Space Mono',monospace;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s;cursor:none;display:inline-block;}
+.btn-primary{background:var(--accent);color:#fff;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.btn-primary:hover{background:#ff6080;transform:translateY(-2px);}
+.btn-ghost{border:1px solid var(--muted);color:var(--muted);clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--accent2);transform:translateY(-2px);}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp .8s ease forwards 1.2s;}
+.scroll-hint span{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.scroll-line{width:1px;height:60px;background:linear-gradient(var(--muted),transparent);animation:scrollAnim 2s ease infinite;}
+
+/* SECTION HEADERS */
+section,#about,#work,#upcoming,#future{position:relative;z-index:2;}
+.section-header{text-align:center;padding:100px 48px 60px;}
+.section-label{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:4px;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:16px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,5.5rem);letter-spacing:2px;line-height:1;}
+.section-title em{color:var(--accent2);font-style:normal;}
+
+/* ABOUT — original JSON card */
+#about{padding:0 48px 100px;display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1200px;margin:0 auto;align-items:center;}
+.about-visual{position:relative;height:480px;}
+.about-card{position:absolute;background:var(--card);border:1px solid var(--border);padding:28px;font-family:'Space Mono',monospace;font-size:.75rem;line-height:1.8;color:var(--muted);}
+.about-card.main{inset:0;display:flex;flex-direction:column;justify-content:center;gap:20px;}
+.about-card.tag1{bottom:-20px;right:-30px;width:200px;padding:16px;z-index:2;border-color:rgba(255,60,95,.3);}
+.about-card.tag2{top:-20px;left:-20px;width:160px;padding:14px;z-index:2;border-color:rgba(0,229,255,.3);}
+.stat-row{display:flex;justify-content:space-between;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--accent);}
+.stat-label{font-size:.6rem;color:var(--muted);margin-top:4px;}
+.about-text h2{font-family:'Bebas Neue',sans-serif;font-size:3rem;margin-bottom:20px;}
+.about-text h2 span{color:var(--accent3);}
+.about-text p{color:var(--muted);line-height:1.9;font-size:.95rem;margin-bottom:16px;}
+.skills-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.skill-chip{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:1px;padding:6px 14px;border:1px solid var(--border);color:var(--muted);text-transform:uppercase;transition:all .3s;}
+.skill-chip:hover{border-color:var(--accent2);color:var(--accent2);}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;margin:60px 0;}
+.marquee-track{display:flex;gap:40px;animation:marqueeScroll 18s linear infinite;width:max-content;}
+.marquee-track span{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:4px;color:var(--muted);white-space:nowrap;}
+.marquee-track span.accent{color:var(--accent);}
+
+/* WORK GRID */
+#work{padding:0 48px 120px;max-width:1400px;margin:0 auto;}
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:2px;background:var(--border);border:1px solid var(--border);}
+.cat-card{background:var(--card);padding:0;overflow:hidden;position:relative;cursor:none;transition:all .4s;border:1px solid transparent;}
+.cat-card:hover{border-color:var(--border);z-index:2;}
+.cat-header{padding:36px 32px 28px;display:flex;align-items:flex-start;justify-content:space-between;position:relative;}
+.cat-icon{font-size:2.5rem;display:block;margin-bottom:16px;}
+.cat-num{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--border);position:absolute;top:10px;right:24px;line-height:1;transition:color .4s;}
+.cat-card:hover .cat-num{color:rgba(255,60,95,.15);}
+.cat-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;line-height:1;margin-bottom:8px;}
+.cat-desc{font-size:.8rem;color:var(--muted);line-height:1.6;max-width:280px;}
+.cat-accent-line{display:block;width:32px;height:2px;margin-bottom:16px;}
+.cat-projects{border-top:1px solid var(--border);max-height:0;overflow:hidden;transition:max-height .5s ease;}
+.cat-card.open .cat-projects{max-height:600px;}
+.project-item{padding:14px 28px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);transition:background .25s;cursor:none;position:relative;overflow:hidden;}
+.project-item.clickable:hover{background:rgba(255,255,255,.03);}
+.project-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--item-color,var(--accent));transform:scaleY(0);transform-origin:bottom;transition:transform .3s;}
+.project-item.clickable:hover::before{transform:scaleY(1);}
+.project-item:last-child{border-bottom:none;}
+.proj-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.proj-info{flex:1;}
+.proj-title{font-size:.85rem;font-weight:700;margin-bottom:2px;}
+.proj-meta{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);}
+.proj-status{font-family:'Space Mono',monospace;font-size:.58rem;padding:3px 9px;border-radius:100px;text-transform:uppercase;letter-spacing:1px;flex-shrink:0;}
+.status-done{background:rgba(0,229,255,.1);color:var(--accent2);border:1px solid rgba(0,229,255,.2);}
+.status-wip{background:rgba(245,200,66,.1);color:var(--gold);border:1px solid rgba(245,200,66,.2);}
+.status-soon{background:rgba(177,79,255,.1);color:var(--accent3);border:1px solid rgba(177,79,255,.2);}
+.proj-arrow{font-size:.9rem;color:var(--muted);opacity:0;transform:translateX(-6px);transition:all .25s;flex-shrink:0;}
+.project-item.clickable:hover .proj-arrow{opacity:1;transform:translateX(0);color:var(--accent2);}
+.cat-toggle{padding:0 32px 28px;display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;cursor:none;transition:color .3s;user-select:none;}
+.cat-toggle:hover{color:var(--text);}
+.toggle-icon{width:20px;height:20px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;transition:transform .4s;}
+.cat-card.open .toggle-icon{transform:rotate(45deg);}
+.cat-progress{height:2px;background:var(--border);}
+.cat-progress-fill{height:100%;}
+
+/* ==============================================================
+   CINEMATIC PROJECT PAGE  (split-screen)
+============================================================== */
+#proj-page{
+  position:fixed;inset:0;z-index:500;
+  display:flex;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s ease;
+  background:#030306;
+}
+#proj-page.open{opacity:1;pointer-events:all;}
+
+/* ── LEFT: Generated Poster Panel ── */
+.pp-left{
+  width:38%;flex-shrink:0;
+  position:relative;overflow:hidden;
+}
+.pp-left canvas{
+  width:100%;height:100%;
+  display:block;object-fit:cover;
+}
+/* scanline overlay on poster */
+.pp-scanlines{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px);
+}
+/* film grain */
+.pp-grain{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size:140px;
+}
+/* vignette */
+.pp-vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 40%,rgba(0,0,0,.7) 100%);
+}
+/* bottom gradient for text legibility */
+.pp-poster-footer{
+  position:absolute;bottom:0;left:0;right:0;z-index:5;
+  padding:28px 28px 32px;
+  background:linear-gradient(transparent,rgba(3,3,6,.98));
+}
+.pp-poster-cat-tag{
+  font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:10px;
+  display:inline-flex;align-items:center;gap:7px;
+  opacity:.85;
+}
+.pp-poster-cat-tag span.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.pp-poster-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.6rem,2.8vw,2.8rem);
+  letter-spacing:2px;line-height:1.05;
+  text-shadow:0 2px 20px rgba(0,0,0,.9);
+  margin-bottom:6px;
+}
+.pp-poster-year-tag{
+  font-family:'Space Mono',monospace;font-size:.58rem;
+  letter-spacing:4px;color:rgba(240,238,232,.4);text-transform:uppercase;
+}
+/* Feature buttons row on poster */
+.pp-feat-row{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
+}
+.pp-feat-btn{
+  font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:2px;
+  text-transform:uppercase;padding:7px 13px;
+  border:1px solid;cursor:none;
+  transition:all .2s;display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.5);backdrop-filter:blur(6px);
+}
+.pp-feat-btn:hover{transform:translateY(-2px);}
+.pp-feat-btn.script-btn{color:var(--green);border-color:rgba(76,255,145,.4);}
+.pp-feat-btn.script-btn:hover{background:rgba(76,255,145,.1);}
+.pp-feat-btn.link-btn{color:var(--gold);border-color:rgba(245,200,66,.35);}
+.pp-feat-btn.link-btn:hover{background:rgba(245,200,66,.08);}
+/* tiny filmstrip ticker at top of poster */
+.pp-filmstrip{
+  position:absolute;top:0;left:0;right:0;z-index:5;
+  height:22px;display:flex;align-items:center;
+  background:rgba(0,0,0,.8);
+  border-bottom:1px solid rgba(255,255,255,.04);
+  overflow:hidden;
+}
+.pp-filmstrip-track{
+  display:flex;gap:0;white-space:nowrap;
+  font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:4px;
+  color:rgba(255,255,255,.18);text-transform:uppercase;
+  animation:marqueeScroll 12s linear infinite;
+  width:max-content;
+}
+.pp-filmstrip-hole{
+  width:10px;height:10px;background:rgba(255,255,255,.06);
+  border-radius:2px;margin:0 6px;flex-shrink:0;display:inline-block;
+}
+
+/* ── RIGHT: Info panel ── */
+.pp-right{
+  flex:1;display:flex;flex-direction:column;
+  background:#050509;border-left:1px solid rgba(255,255,255,.04);
+  overflow:hidden;
+  animation:ppSlideIn .4s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes ppSlideIn{from{transform:translateX(30px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+#proj-page:not(.open) .pp-right{animation:none;}
+
+/* topbar */
+.pp-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 28px;border-bottom:1px solid rgba(255,255,255,.04);
+  flex-shrink:0;
+  background:rgba(5,5,9,.6);
+}
+.pp-nav-row{display:flex;gap:8px;}
+.pp-nav-btn{
+  padding:7px 18px;border:1px solid rgba(255,255,255,.07);
+  font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  cursor:none;transition:all .25s;background:transparent;
+}
+.pp-nav-btn:hover:not(:disabled){border-color:var(--accent2);color:var(--accent2);}
+.pp-nav-btn:disabled{opacity:.2;pointer-events:none;}
+.pp-close-x{
+  width:36px;height:36px;border:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--muted);cursor:none;transition:all .22s;
+}
+.pp-close-x:hover{border-color:var(--accent);color:var(--accent);background:rgba(255,60,95,.06);}
+
+/* scrollable body */
+.pp-body{
+  flex:1;overflow-y:auto;padding:32px 32px 48px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.06) transparent;
+  position:relative;
+}
+/* giant ghost number bg */
+.pp-ghost-num{
+  position:absolute;right:-10px;top:20px;
+  font-family:'Bebas Neue',sans-serif;font-size:22rem;letter-spacing:-10px;
+  color:rgba(255,255,255,.018);pointer-events:none;user-select:none;line-height:1;
+}
+
+/* Status badge */
+.pp-status-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:1;}
+.pp-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:2px;
+  text-transform:uppercase;padding:5px 12px;border:1px solid;
+}
+.pp-badge-dot{width:5px;height:5px;border-radius:50%;animation:pulse 1.5s infinite;}
+.pp-year-label{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:3px;}
+
+/* Main title */
+.pp-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.8rem,3.5vw,3rem);
+  letter-spacing:2px;line-height:1.05;margin-bottom:6px;
+  position:relative;z-index:1;
+}
+.pp-cat-label{
+  font-family:'Space Mono',monospace;font-size:.62rem;
+  letter-spacing:3px;text-transform:uppercase;color:var(--muted);
+  margin-bottom:28px;position:relative;z-index:1;
+  display:flex;align-items:center;gap:8px;
+}
+.pp-cat-label::before{content:'';width:16px;height:1px;background:currentColor;}
+
+/* Metrics grid */
+.pp-metrics{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.04);
+  margin-bottom:28px;position:relative;z-index:1;
+}
+.pp-metric{background:#050509;padding:13px 16px;}
+.pp-metric-label{font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:5px;}
+.pp-metric-val{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:1px;}
+
+/* Section label */
+.pp-slabel{
+  font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:3px;
+  color:var(--muted);text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+  position:relative;z-index:1;
+}
+.pp-slabel::before{content:'//';color:var(--accent);margin-right:-2px;}
+
+/* Description */
+.pp-desc{
+  font-size:.9rem;color:rgba(240,238,232,.65);line-height:1.95;
+  border-left:2px solid;padding-left:18px;margin-bottom:28px;
+  position:relative;z-index:1;
+}
+
+/* External links */
+.pp-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;position:relative;z-index:1;}
+.pp-link-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:2px;
+  text-transform:uppercase;padding:8px 16px;
+  border:1px solid rgba(245,200,66,.35);color:var(--gold);
+  text-decoration:none;cursor:none;transition:all .22s;
+}
+.pp-link-btn:hover{background:rgba(245,200,66,.07);transform:translateY(-2px);border-color:var(--gold);}
+.pp-link-icon{font-size:.7rem;}
+
+/* Tools */
+.pp-chips{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1;}
+.pp-chip{
+  font-family:'Space Mono',monospace;font-size:.6rem;padding:6px 14px;
+  letter-spacing:1px;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.08);color:rgba(240,238,232,.5);
+  transition:all .2s;
+}
+.pp-chip:hover{border-color:var(--accent2);color:var(--accent2);}
+
+/* Shortcut hint */
+.pp-esc-hint{
+  display:flex;align-items:center;gap:8px;margin-top:20px;
+  font-family:'Space Mono',monospace;font-size:.52rem;
+  letter-spacing:2px;color:rgba(107,107,123,.38);text-transform:uppercase;
+  position:relative;z-index:1;
+}
+.pp-esc-hint kbd{
+  border:1px solid rgba(107,107,123,.25);padding:1px 6px;
+  font-size:.48rem;color:rgba(107,107,123,.4);
+}
+
+/* ==============================================================
+   SCRIPT READER OVERLAY
+============================================================== */
+#script-reader{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(2,2,6,.96);backdrop-filter:blur(24px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+#script-reader.open{opacity:1;pointer-events:all;}
+.sr-panel{
+  width:min(720px,94vw);max-height:90vh;
+  background:#04040d;
+  border:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;
+  box-shadow:0 40px 120px rgba(0,0,0,.9);
+  animation:ppSlideIn .35s ease both;
+}
+.sr-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 24px;border-bottom:1px solid rgba(255,255,255,.05);flex-shrink:0;
+}
+.sr-title-block{display:flex;align-items:center;gap:14px;}
+.sr-label{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:4px;color:var(--green);text-transform:uppercase;}
+.sr-proj-name{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;}
+.sr-close{width:32px;height:32px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:none;transition:all .2s;font-size:14px;}
+.sr-close:hover{border-color:var(--accent);color:var(--accent);}
+/* page-like paper */
+.sr-body{
+  flex:1;overflow-y:auto;padding:40px 52px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.05) transparent;
+  background:linear-gradient(180deg,#05050f,#04040d);
+}
+/* script formatting */
+.sc-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:6px;text-align:center;margin-bottom:6px;color:var(--text);}
+.sc-written-by{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);text-align:center;letter-spacing:3px;margin-bottom:48px;}
+.sc-scene{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);border-bottom:1px solid rgba(0,229,255,.15);padding-bottom:6px;margin:36px 0 16px;}
+.sc-action{font-family:'Space Mono',monospace;font-size:.7rem;color:rgba(240,238,232,.55);line-height:2;margin-bottom:14px;}
+.sc-char{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--gold);text-align:center;margin:20px 0 2px;letter-spacing:4px;font-weight:700;}
+.sc-paren{font-family:'Space Mono',monospace;font-size:.64rem;color:var(--accent3);text-align:center;font-style:italic;margin-bottom:4px;}
+.sc-dial{font-family:'Space Mono',monospace;font-size:.72rem;color:rgba(240,238,232,.8);text-align:center;max-width:380px;margin:0 auto 18px;line-height:1.9;}
+.sc-trans{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);text-align:right;letter-spacing:3px;margin:24px 0;}
+.sc-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);margin:40px 0;}
+.sc-end{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:6px;text-align:center;color:rgba(255,255,255,.15);margin-top:40px;}
+
+/* ==============================================================
+   UPCOMING WHEEL
+   — wheel NEVER stops spinning. Only hover pauses it briefly.
+   — clicking just highlights the card and updates info panel.
+============================================================== */
+#upcoming{padding:0 48px 120px;max-width:1400px;margin:0 auto;}
+.wheel-container{display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center;padding:40px 0;}
+.wheel-wrap{position:relative;width:100%;max-width:480px;aspect-ratio:1;margin:0 auto;}
+.wheel-outer-ring{position:absolute;inset:0;border:1px solid rgba(255,255,255,.05);border-radius:50%;animation:slowSpin 60s linear infinite;}
+.wheel-outer-ring::before{content:'';position:absolute;inset:12px;border:1px dashed rgba(177,79,255,.12);border-radius:50%;}
+.wheel-inner{position:absolute;inset:72px;border:1px solid rgba(255,255,255,.03);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:radial-gradient(circle,rgba(177,79,255,.05),transparent 70%);}
+.wheel-center-label{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:4px;text-align:center;color:var(--accent3);}
+.wheel-center-sub{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;text-align:center;}
+/* THE FIX: wheel-spokes animates independently — clicking never adds .paused */
+.wheel-spokes{position:absolute;inset:0;animation:slowSpin 30s linear infinite;}
+.wheel-spokes.hover-pause{animation-play-state:paused;}   /* only hover */
+.spoke-item{position:absolute;top:50%;left:50%;transform-origin:0 0;}
+.spoke-line{position:absolute;top:50%;left:50%;height:1px;background:linear-gradient(90deg,rgba(177,79,255,.25),transparent);transform-origin:0 0;pointer-events:none;width:148px;}
+.spoke-card{position:absolute;width:128px;padding:10px 12px;background:var(--card);border:1px solid var(--border);cursor:none;transition:border-color .3s,box-shadow .3s;left:153px;top:-32px;}
+.spoke-card.active{border-color:var(--accent3);box-shadow:0 0 22px rgba(177,79,255,.28);background:rgba(177,79,255,.06);}
+.spoke-card:hover{border-color:rgba(177,79,255,.5);box-shadow:0 0 14px rgba(177,79,255,.15);}
+.spoke-card-icon{font-size:1rem;margin-bottom:4px;}
+.spoke-card-title{font-size:.65rem;font-weight:700;line-height:1.3;margin-bottom:3px;}
+.spoke-card-pct{font-family:'Space Mono',monospace;font-size:.52rem;color:var(--accent3);}
+/* info panel */
+.wheel-info-panel{position:relative;}
+.wheel-info-empty{opacity:.3;display:flex;flex-direction:column;gap:14px;}
+.wheel-info-content{display:none;flex-direction:column;gap:18px;}
+.wheel-info-content.visible{display:flex;}
+.wi-tag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--accent3);text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.wi-tag::before{content:'';width:20px;height:1px;background:var(--accent3);}
+.wi-title{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:2px;line-height:1;}
+.wi-desc{font-size:.88rem;color:var(--muted);line-height:1.85;border-left:2px solid rgba(177,79,255,.4);padding-left:16px;}
+.wi-prog-label{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);margin-bottom:8px;}
+.wi-prog-bar{height:3px;background:var(--border);overflow:hidden;}
+.wi-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent3),var(--accent2));transition:width .8s ease;}
+.wi-eta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.wi-eta-item{background:rgba(177,79,255,.04);border:1px solid rgba(177,79,255,.14);padding:11px 12px;}
+.wi-eta-label{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:4px;}
+.wi-eta-val{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:1px;color:var(--accent3);}
+
+/* FUTURE */
+#future{padding:0 48px 100px;max-width:1200px;margin:0 auto;}
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.future-card{border:1px dashed rgba(177,79,255,.3);padding:32px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
+.future-card:hover{border-color:var(--accent3);transform:translateY(-4px);}
+.future-card::before{content:'COMING SOON';position:absolute;top:16px;right:16px;font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:2px;color:var(--accent3);opacity:.6;}
+.future-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;margin-bottom:10px;}
+.future-card p{font-size:.8rem;color:var(--muted);line-height:1.7;}
+
+/* CONTACT */
+#contact{padding:100px 48px;position:relative;overflow:hidden;}
+.contact-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(177,79,255,.1) 0%,transparent 70%);}
+.contact-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:2;}
+.contact-inner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);letter-spacing:2px;line-height:1;margin-bottom:24px;}
+.contact-inner h2 span{color:var(--accent3);}
+.contact-inner p{color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:48px;}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px;}
+.contact-item{border:1px solid var(--border);padding:28px 20px;transition:all .3s;position:relative;overflow:hidden;}
+.contact-item:hover{border-color:var(--accent2);transform:translateY(-4px);}
+.contact-item::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);transform:scaleX(0);transition:transform .4s;}
+.contact-item:hover::before{transform:scaleX(1);}
+.contact-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+.contact-value{font-size:1rem;font-weight:700;}
+.contact-icon{font-size:1.8rem;margin-bottom:12px;}
+footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scrollAnim{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes floatOrb{0%,100%{transform:translate(0,0);}33%{transform:translate(30px,-20px);}66%{transform:translate(-20px,15px);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+@keyframes marqueeScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes slowSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes glitch{0%,94%,100%{clip-path:none;transform:none;}95%{clip-path:polygon(0 30%,100% 30%,100% 50%,0 50%);transform:translate(-4px);}97%{clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%);transform:translate(4px);}99%{clip-path:none;transform:translate(0,-2px);}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:18px 24px;}.nav-links{display:none;}
+  #about{grid-template-columns:1fr;padding:0 24px 80px;gap:40px;}.about-visual{height:280px;}
+  #work{padding:0 16px 80px;}.categories-grid{grid-template-columns:1fr;}
+  .future-grid,.contact-grid{grid-template-columns:1fr;}
+  #contact,#future,#upcoming{padding:60px 24px;}.section-header{padding:80px 24px 40px;}
+  footer{flex-direction:column;gap:12px;text-align:center;padding:24px;}
+  #proj-page{flex-direction:column;}.pp-left{width:100%;height:40vh;flex-shrink:0;}
+  .wheel-container{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCRIPT READER -->
+<div id="script-reader">
+  <div class="sr-panel">
+    <div class="sr-topbar">
+      <div class="sr-title-block">
+        <div class="sr-label">// Script Reader</div>
+        <div class="sr-proj-name" id="sr-name"></div>
+      </div>
+      <div class="sr-close" onclick="closeScript()">✕</div>
+    </div>
+    <div class="sr-body" id="sr-body"></div>
+  </div>
+</div>
+
+<!-- PROJECT PAGE -->
+<div id="proj-page">
+  <!-- LEFT: Poster -->
+  <div class="pp-left">
+    <canvas id="poster-canvas"></canvas>
+    <div class="pp-scanlines"></div>
+    <div class="pp-grain"></div>
+    <div class="pp-vignette"></div>
+    <!-- filmstrip ticker at top -->
+    <div class="pp-filmstrip">
+      <div class="pp-filmstrip-track" id="pp-filmstrip-track"></div>
+    </div>
+    <!-- poster info at bottom -->
+    <div class="pp-poster-footer">
+      <div class="pp-poster-cat-tag" id="pp-cat-tag">
+        <span class="dot" id="pp-cat-dot"></span>
+        <span id="pp-cat-text"></span>
+      </div>
+      <div class="pp-poster-name" id="pp-poster-name"></div>
+      <div class="pp-poster-year-tag" id="pp-poster-year"></div>
+      <div class="pp-feat-row" id="pp-feat-row"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Info -->
+  <div class="pp-right">
+    <div class="pp-topbar">
+      <div class="pp-nav-row">
+        <button class="pp-nav-btn" id="pp-prev" onclick="navigatePage(-1)">← Prev</button>
+        <button class="pp-nav-btn" id="pp-next" onclick="navigatePage(1)">Next →</button>
+      </div>
+      <div class="pp-close-x" onclick="closePage()">✕</div>
+    </div>
+    <div class="pp-body">
+      <div class="pp-ghost-num" id="pp-ghost-num">01</div>
+      <div class="pp-status-row">
+        <div class="pp-badge" id="pp-badge"><div class="pp-badge-dot" id="pp-badge-dot"></div><span id="pp-status-txt"></span></div>
+        <span class="pp-year-label" id="pp-year-label"></span>
+      </div>
+      <div class="pp-title" id="pp-title"></div>
+      <div class="pp-cat-label" id="pp-cat-label"></div>
+      <div class="pp-metrics" id="pp-metrics"></div>
+      <div class="pp-slabel">Overview</div>
+      <div class="pp-desc" id="pp-desc"></div>
+      <div id="pp-links-section" style="display:none">
+        <div class="pp-slabel">Links</div>
+        <div class="pp-links" id="pp-links"></div>
+      </div>
+      <div class="pp-slabel">Stack & Tools</div>
+      <div class="pp-chips" id="pp-chips"></div>
+      <div class="pp-esc-hint"><kbd>ESC</kbd> close &nbsp;<kbd>←</kbd><kbd>→</kbd> navigate</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">ADY</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#upcoming">Upcoming</a></li>
+    <li><a href="#future">Future</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <span class="hero-tag">Portfolio — Multi-Disciplinary</span>
+  <h1 class="hero-name"><span class="red">ANKIT</span><br><span class="blue">YADAV</span></h1>
+  <p class="hero-sub">Designer. Developer. Creator. Filmmaker. A universe of ideas across disciplines — from pixels to structures, from code to cinema.</p>
+  <div class="hero-cta"><a href="#work" class="btn btn-primary">Explore Work</a><a href="#contact" class="btn btn-ghost">Get In Touch</a></div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>WEB DESIGN</span><span class="accent">✦</span><span>CIVIL ENGINEERING</span><span class="accent">✦</span><span>BOT DEVELOPMENT</span><span class="accent">✦</span><span>AI DESIGN</span><span class="accent">✦</span><span>CONTENT WRITING</span><span class="accent">✦</span><span>FILM MAKING</span><span class="accent">✦</span><span>CONTENT CREATION</span><span class="accent">✦</span><span>EDITOR</span><span class="accent">✦</span><span>WEB DESIGN</span><span class="accent">✦</span><span>CIVIL ENGINEERING</span><span class="accent">✦</span><span>BOT DEVELOPMENT</span><span class="accent">✦</span><span>AI DESIGN</span><span class="accent">✦</span><span>CONTENT WRITING</span><span class="accent">✦</span><span>FILM MAKING</span><span class="accent">✦</span><span>CONTENT CREATION</span><span class="accent">✦</span><span>EDITOR</span><span class="accent">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section-header reveal"><span class="section-label">// Who I Am</span><h2 class="section-title">A MULTI-VERSE<br><em>CREATOR</em></h2></div>
+<div id="about">
+  <div class="about-visual reveal">
+    <div class="about-card main">
+      <div>
+        <span style="font-size:.6rem;letter-spacing:3px;color:var(--accent);">// PROFILE.JSON</span>
+        <div style="margin-top:16px;font-size:.75rem;line-height:2.2;">
+          <span style="color:var(--accent3);">"name"</span>: <span style="color:var(--accent2);">"Ankit Yadav"</span>,<br>
+          <span style="color:var(--accent3);">"role"</span>: <span style="color:var(--accent2);">"Creative Polymath"</span>,<br>
+          <span style="color:var(--accent3);">"fields"</span>: [<span style="color:var(--gold);">9</span>],<br>
+          <span style="color:var(--accent3);">"status"</span>: <span style="color:#4cff91;">"available"</span>,<br>
+          <span style="color:var(--accent3);">"vision"</span>: <span style="color:var(--accent2);">"limitless"</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div><div class="stat-num">9+</div><div class="stat-label">Fields</div></div>
+        <div><div class="stat-num">∞</div><div class="stat-label">Ideas</div></div>
+        <div><div class="stat-num">24h</div><div class="stat-label">Reply Time</div></div>
+      </div>
+    </div>
+    <div class="about-card tag1"><div style="color:var(--accent);font-size:.6rem;letter-spacing:2px;margin-bottom:6px;">LATEST</div><div style="font-size:.7rem;color:var(--text);">Short Film Released</div><div style="font-size:.6rem;color:var(--muted);margin-top:4px;">Film Making Dept.</div></div>
+    <div class="about-card tag2" style="color:var(--accent2);"><div style="font-size:.6rem;letter-spacing:2px;margin-bottom:6px;">STATUS</div><div style="font-size:.7rem;color:var(--text);">Open to projects</div></div>
+  </div>
+  <div class="about-text reveal">
+    <h2>THE PERSON<br>BEHIND THE <span>WORK</span></h2>
+    <p>I operate across disciplines — from designing websites that breathe to engineering structures that stand. From building bots that talk to crafting films that move people.</p>
+    <p>Every project is a universe. Every category is a language I speak fluently. My portfolio isn't a single stream — it's a multi-dimensional creative practice.</p>
+    <div class="skills-row"><span class="skill-chip">Web Design</span><span class="skill-chip">Civil Eng.</span><span class="skill-chip">Bot Dev</span><span class="skill-chip">AI Design</span><span class="skill-chip">Writing</span><span class="skill-chip">Film</span><span class="skill-chip">Content</span><span class="skill-chip">Future Tech</span></div>
+  </div>
+</div>
+
+<!-- WORK -->
+<div class="section-header reveal"><span class="section-label">// What I Do</span><h2 class="section-title">ALL MY<br><em>CATEGORIES</em></h2></div>
+<div id="work"><div class="categories-grid">
+
+  <div class="cat-card reveal">
+    <div class="cat-header"><div><span class="cat-icon">🌐</span><div class="cat-accent-line" style="background:var(--accent2);"></div><div class="cat-name">Web Design</div><div class="cat-desc">Responsive, interactive sites that breathe life into brands and ideas.</div></div><div class="cat-num">01</div></div>
+    <div class="cat-progress"><div class="cat-progress-fill" style="width:85%;background:var(--accent2);"></div></div>
+    <div class="cat-toggle" onclick="toggleCat(this.parentElement)"><div class="toggle-icon">+</div><span>View Projects</span></div>
+    <div class="cat-projects">
+      <div class="project-item clickable" style="--item-color:var(--accent2)" onclick="openPage('web-1')"><div class="proj-dot" style="background:var(--accent2)"></div><div class="proj-info"><div class="proj-title">Portfolio Website v1</div><div class="proj-meta">HTML / CSS / JS · 2024</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent2)" onclick="openPage('web-2')"><div class="proj-dot" style="background:var(--accent2)"></div><div class="proj-info"><div class="proj-title">E-Commerce Landing Page</div><div class="proj-meta">React · 2024</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--gold)" onclick="openPage('web-3')"><div class="proj-dot" style="background:var(--gold)"></div><div class="proj-info"><div class="proj-title">Agency Dashboard UI</div><div class="proj-meta">Figma + Code · 2025</div></div><span class="proj-status status-wip">In Progress</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent3)" onclick="openPage('web-4')"><div class="proj-dot" style="background:var(--muted)"></div><div class="proj-info"><div class="proj-title">Restaurant Website</div><div class="proj-meta">Next.js · Upcoming</div></div><span class="proj-status status-soon">Soon</span><span class="proj-arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="cat-card reveal">
+    <div class="cat-header"><div><span class="cat-icon">🏗️</span><div class="cat-accent-line" style="background:var(--gold);"></div><div class="cat-name">Civil Engineering</div><div class="cat-desc">Structural designs, AutoCAD blueprints, and construction planning solutions.</div></div><div class="cat-num">02</div></div>
+    <div class="cat-progress"><div class="cat-progress-fill" style="width:70%;background:var(--gold);"></div></div>
+    <div class="cat-toggle" onclick="toggleCat(this.parentElement)"><div class="toggle-icon">+</div><span>View Projects</span></div>
+    <div class="cat-projects">
+      <div class="project-item clickable" style="--item-color:var(--gold)" onclick="openPage('civil-1')"><div class="proj-dot" style="background:var(--gold)"></div><div class="proj-info"><div class="proj-title">Residential Building Blueprint</div><div class="proj-meta">AutoCAD · 2024</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--gold)" onclick="openPage('civil-2')"><div class="proj-dot" style="background:var(--gold)"></div><div class="proj-info"><div class="proj-title">Road Layout Design</div><div class="proj-meta">Civil 3D · 2024</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--gold)" onclick="openPage('civil-3')"><div class="proj-dot" style="background:var(--muted)"></div><div class="proj-info"><div class="proj-title">Bridge Structural Analysis</div><div class="proj-meta">STAAD Pro · 2025</div></div><span class="proj-status status-wip">In Progress</span><span class="proj-arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="cat-card reveal">
+    <div class="cat-header"><div><span class="cat-icon">🤖</span><div class="cat-accent-line" style="background:var(--accent3);"></div><div class="cat-name">Bot Design</div><div class="cat-desc">Smart bots for Instagram & Telegram — automation, engagement, and AI replies.</div></div><div class="cat-num">03</div></div>
+    <div class="cat-progress"><div class="cat-progress-fill" style="width:60%;background:var(--accent3);"></div></div>
+    <div class="cat-toggle" onclick="toggleCat(this.parentElement)"><div class="toggle-icon">+</div><span>View Projects</span></div>
+    <div class="cat-projects">
+      <div class="project-item clickable" style="--item-color:var(--accent3)" onclick="openPage('bot-1')"><div class="proj-dot" style="background:var(--accent3)"></div><div class="proj-info"><div class="proj-title">Telegram Study Bot</div><div class="proj-meta">Python · Telegram API</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent3)" onclick="openPage('bot-2')"><div class="proj-dot" style="background:var(--accent3)"></div><div class="proj-info"><div class="proj-title">Instagram Auto-DM Bot</div><div class="proj-meta">Python · Instapy</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent3)" onclick="openPage('bot-3')"><div class="proj-dot" style="background:var(--gold)"></div><div class="proj-info"><div class="proj-title">AI Customer Support Bot</div><div class="proj-meta">OpenAI + Telegram</div></div><span class="proj-status status-wip">In Progress</span><span class="proj-arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="cat-card reveal">
+    <div class="cat-header"><div><span class="cat-icon">🧠</span><div class="cat-accent-line" style="background:var(--accent);"></div><div class="cat-name">AI Design</div><div class="cat-desc">AI-powered interfaces, generative art workflows, and LLM integrations.</div></div><div class="cat-num">04</div></div>
+    <div class="cat-progress"><div class="cat-progress-fill" style="width:55%;background:var(--accent);"></div></div>
+    <div class="cat-toggle" onclick="toggleCat(this.parentElement)"><div class="toggle-icon">+</div><span>View Projects</span></div>
+    <div class="cat-projects">
+      <div class="project-item clickable" style="--item-color:var(--accent)" onclick="openPage('ai-1')"><div class="proj-dot" style="background:var(--accent)"></div><div class="proj-info"><div class="proj-title">AI Poster Generator</div><div class="proj-meta">Stable Diffusion · ControlNet</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent)" onclick="openPage('ai-2')"><div class="proj-dot" style="background:var(--accent)"></div><div class="proj-info"><div class="proj-title">GPT Story Writer App</div><div class="proj-meta">React + GPT-4</div></div><span class="proj-status status-wip">In Progress</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent)" onclick="openPage('ai-3')"><div class="proj-dot" style="background:var(--muted)"></div><div class="proj-info"><div class="proj-title">AI Brand Identity Tool</div><div class="proj-meta">Next.js + Claude API</div></div><span class="proj-status status-soon">Soon</span><span class="proj-arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="cat-card reveal">
+    <div class="cat-header"><div><span class="cat-icon">✍️</span><div class="cat-accent-line" style="background:#4cff91;"></div><div class="cat-name">Content Writing</div><div class="cat-desc">Blogs, scripts, brand stories, and creative copy that connects with audiences.</div></div><div class="cat-num">05</div></div>
+    <div class="cat-progress"><div class="cat-progress-fill" style="width:80%;background:#4cff91;"></div></div>
+    <div class="cat-toggle" onclick="toggleCat(this.parentElement)"><div class="toggle-icon">+</div><span>View Scripts & More</span></div>
+    <div class="cat-projects">
+      <div class="project-item clickable" style="--item-color:#4cff91" onclick="openPage('write-1')"><div class="proj-dot" style="background:#4cff91"></div><div class="proj-info"><div class="proj-title">"Future of AI" Blog Series</div><div class="proj-meta">5-Part Series · Tech Niche</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:#4cff91" onclick="openPage('write-2')"><div class="proj-dot" style="background:#4cff91"></div><div class="proj-info"><div class="proj-title">Brand Story — Startup X</div><div class="proj-meta">Copywriting · About Page</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:#4cff91" onclick="openPage('write-3')"><div class="proj-dot" style="background:#4cff91"></div><div class="proj-info"><div class="proj-title">YouTube Script Pack</div><div class="proj-meta">10 Scripts · Education Channel</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--gold)" onclick="openPage('write-4')"><div class="proj-dot" style="background:var(--gold)"></div><div class="proj-info"><div class="proj-title">SEO Content Calendar</div><div class="proj-meta">Monthly Plan · E-commerce</div></div><span class="proj-status status-wip">In Progress</span><span class="proj-arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="cat-card reveal">
+    <div class="cat-header"><div><span class="cat-icon">🎬</span><div class="cat-accent-line" style="background:#ff9f43;"></div><div class="cat-name">Content Making</div><div class="cat-desc">Reels, shorts, edits, and social media content with sharp visual storytelling.</div></div><div class="cat-num">06</div></div>
+    <div class="cat-progress"><div class="cat-progress-fill" style="width:75%;background:#ff9f43;"></div></div>
+    <div class="cat-toggle" onclick="toggleCat(this.parentElement)"><div class="toggle-icon">+</div><span>View Projects</span></div>
+    <div class="cat-projects">
+      <div class="project-item clickable" style="--item-color:#ff9f43" onclick="openPage('content-1')"><div class="proj-dot" style="background:#ff9f43"></div><div class="proj-info"><div class="proj-title">Instagram Reels Pack</div><div class="proj-meta">20 Reels · Lifestyle Brand</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:#ff9f43" onclick="openPage('content-2')"><div class="proj-dot" style="background:#ff9f43"></div><div class="proj-info"><div class="proj-title">YouTube Shorts Series</div><div class="proj-meta">Tech Explainers · 15 Videos</div></div><span class="proj-status status-done">Done</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:#ff9f43" onclick="openPage('content-3')"><div class="proj-dot" style="background:var(--gold)"></div><div class="proj-info"><div class="proj-title">Cinematic Promo Edit</div><div class="proj-meta">Product Launch · Premiere Pro</div></div><span class="proj-status status-wip">In Progress</span><span class="proj-arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="cat-card reveal">
+    <div class="cat-header"><div><span class="cat-icon">⚙️</span><div class="cat-accent-line" style="background:var(--accent2);"></div><div class="cat-name">In Development</div><div class="cat-desc">Active projects being built right now — previews, betas, and live staging.</div></div><div class="cat-num">07</div></div>
+    <div class="cat-progress"><div class="cat-progress-fill" style="width:40%;background:linear-gradient(90deg,var(--accent2),var(--accent3));"></div></div>
+    <div class="cat-toggle" onclick="toggleCat(this.parentElement)"><div class="toggle-icon">+</div><span>View Live Projects</span></div>
+    <div class="cat-projects">
+      <div class="project-item clickable" style="--item-color:var(--accent2)" onclick="openPage('dev-1')"><div class="proj-dot" style="background:var(--gold);animation:pulse 1.5s infinite"></div><div class="proj-info"><div class="proj-title">SaaS Platform — StudyAI</div><div class="proj-meta">Next.js · 65% Complete</div></div><span class="proj-status status-wip">Building</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--gold)" onclick="openPage('dev-2')"><div class="proj-dot" style="background:var(--gold);animation:pulse 1.5s infinite"></div><div class="proj-info"><div class="proj-title">Freelance Marketplace</div><div class="proj-meta">React + Node · 40% Complete</div></div><span class="proj-status status-wip">Building</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent)" onclick="openPage('dev-3')"><div class="proj-dot" style="background:var(--accent);animation:pulse 1.5s infinite"></div><div class="proj-info"><div class="proj-title">AI Image Editor</div><div class="proj-meta">Python + React · 20% Complete</div></div><span class="proj-status status-wip">Early Dev</span><span class="proj-arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="cat-card reveal">
+    <div class="cat-header"><div><span class="cat-icon">🎥</span><div class="cat-accent-line" style="background:var(--accent);"></div><div class="cat-name">Film Making</div><div class="cat-desc">Short films, mini documentaries, and cinematic storytelling from concept to cut.</div></div><div class="cat-num">08</div></div>
+    <div class="cat-progress"><div class="cat-progress-fill" style="width:65%;background:var(--accent);"></div></div>
+    <div class="cat-toggle" onclick="toggleCat(this.parentElement)"><div class="toggle-icon">+</div><span>View Films</span></div>
+    <div class="cat-projects">
+      <div class="project-item clickable" style="--item-color:var(--accent)" onclick="openPage('film-1')"><div class="proj-dot" style="background:var(--accent)"></div><div class="proj-info"><div class="proj-title">Short Film — "Silence"</div><div class="proj-meta">Drama · 12 min · 2024</div></div><span class="proj-status status-done">Released</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent)" onclick="openPage('film-2')"><div class="proj-dot" style="background:var(--accent)"></div><div class="proj-info"><div class="proj-title">Mini Doc — "City Nights"</div><div class="proj-meta">Documentary · 8 min</div></div><span class="proj-status status-done">Released</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent3)" onclick="openPage('film-3')"><div class="proj-dot" style="background:var(--accent)"></div><div class="proj-info"><div class="proj-title">Short Film — "Echo"</div><div class="proj-meta">Sci-Fi · 20 min · 2025</div></div><span class="proj-status status-wip">Post-Production</span><span class="proj-arrow">›</span></div>
+      <div class="project-item clickable" style="--item-color:var(--accent3)" onclick="openPage('film-4')"><div class="proj-dot" style="background:var(--muted)"></div><div class="proj-info"><div class="proj-title">Feature Film — Untitled</div><div class="proj-meta">Script Stage · 2025</div></div><span class="proj-status status-soon">Pre-Prod</span><span class="proj-arrow">›</span></div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- UPCOMING WHEEL -->
+<div class="section-header reveal"><span class="section-label">// What's Spinning</span><h2 class="section-title">UPCOMING<br><em>PROJECTS</em></h2></div>
+<div id="upcoming">
+  <div class="wheel-container reveal">
+    <div class="wheel-wrap">
+      <div class="wheel-outer-ring"></div>
+      <div class="wheel-inner"><div class="wheel-center-label">IN<br>MOTION</div><div class="wheel-center-sub">// click a node</div></div>
+      <div class="wheel-spokes" id="wheel-spokes"></div>
+    </div>
+    <div class="wheel-info-panel">
+      <div class="wheel-info-empty" id="wi-empty">
+        <div style="font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;">// Select a project</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:rgba(255,255,255,.06);">CLICK ANY NODE</div>
+        <div style="font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);line-height:1.8;">Click any card on the wheel<br>to reveal its details here.</div>
+      </div>
+      <div class="wheel-info-content" id="wi-content">
+        <div class="wi-tag" id="wi-cat"></div>
+        <div class="wi-title" id="wi-title"></div>
+        <div class="wi-desc" id="wi-desc"></div>
+        <div>
+          <div class="wi-prog-label"><span>Progress</span><span id="wi-pct"></span></div>
+          <div class="wi-prog-bar"><div class="wi-prog-fill" id="wi-fill" style="width:0%"></div></div>
+        </div>
+        <div class="wi-eta-grid" id="wi-eta"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FUTURE -->
+<div class="section-header reveal"><span class="section-label">// What's Next</span><h2 class="section-title">THE <em>FUTURE</em><br>IS LOADING...</h2></div>
+<div id="future"><div class="future-grid">
+  <div class="future-card reveal"><h3>Extended Reality (XR)</h3><p>Exploring AR/VR experiences — from immersive product demos to interactive XR storytelling environments.</p></div>
+  <div class="future-card reveal"><h3>Game Design</h3><p>Indie games and interactive narratives. Blending storytelling with gameplay mechanics and visual design.</p></div>
+  <div class="future-card reveal"><h3>Music Production</h3><p>Original soundscapes and scores for films and branded content. Sound as a creative discipline.</p></div>
+  <div class="future-card reveal"><h3>3D Architecture Viz</h3><p>Photorealistic renders and walkthroughs for civil structures. Bridging engineering and visual art.</p></div>
+  <div class="future-card reveal"><h3>Web3 / NFT Projects</h3><p>Digital collectibles and decentralized platforms — exploring the intersection of art and blockchain.</p></div>
+  <div class="future-card reveal"><h3>AI Research & Tools</h3><p>Building custom AI tools, fine-tuned models, and productivity apps for creators and professionals.</p></div>
+</div></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner reveal">
+    <h2>LET'S BUILD<br>SOMETHING <span>GREAT</span></h2>
+    <p>Open for collaborations, freelance work, and creative conversations.<br>Drop a message — I reply within 24 hours.</p>
+    <div class="contact-grid">
+      <div class="contact-item"><div class="contact-icon">📧</div><div class="contact-label">Email</div><div class="contact-value">ankityadav@email.com</div></div>
+      <div class="contact-item"><div class="contact-icon">📱</div><div class="contact-label">Phone / WhatsApp</div><div class="contact-value">+91 7088958522</div></div>
+      <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-label">Location</div><div class="contact-value">Uttar Pradesh, India</div></div>
+    </div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn btn-primary">Instagram</a><a href="#" class="btn btn-ghost">Telegram</a><a href="#" class="btn btn-ghost">LinkedIn</a><a href="#" class="btn btn-ghost">YouTube</a>
+    </div>
+  </div>
+</section>
+<footer><div>© 2025 · ANKITYADAV · All Fields. All Rights.</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:4px;color:var(--accent);">PORTFOLIO</div><div>Designed &amp; Built by Love ❤️</div></footer>
+
+<script>
+// =====================================================================
+// PROJECT DATA — each project can have: links[], script key
+// =====================================================================
+const PROJECTS = {
+  "web-1":{name:"Portfolio Website v1",cat:"Web Design",icon:"🌐",num:"01",color:"#00e5ff",status:"done",year:"2024",
+    desc:"A fully custom portfolio website built from scratch using HTML, CSS and vanilla JavaScript. Features a dark cinematic aesthetic, smooth scroll animations, custom cursor interactions, and a modular category grid across 8+ disciplines.",
+    tools:["HTML5","CSS3","JavaScript","GSAP","Figma"],
+    meta:{Type:"Personal Portfolio",Duration:"3 Weeks",Year:"2024",Status:"Live"},
+    links:[{label:"Live Site",url:"#"},{label:"GitHub",url:"#"}]},
+  "web-2":{name:"E-Commerce Landing Page",cat:"Web Design",icon:"🛒",num:"02",color:"#00e5ff",status:"done",year:"2024",
+    desc:"High-converting product landing page in React for an online retail brand. Animated hero, product showcase carousel, testimonials, and optimized CTA flow. Mobile-first with 95+ Lighthouse score.",
+    tools:["React","CSS Modules","Framer Motion","Figma"],meta:{Type:"Client Work",Duration:"2 Weeks",Year:"2024",Status:"Live"},
+    links:[{label:"Live Preview",url:"#"}]},
+  "web-3":{name:"Agency Dashboard UI",cat:"Web Design",icon:"📊",num:"03",color:"#f5c842",status:"wip",year:"2025",
+    desc:"Comprehensive dashboard UI for a creative agency — client management, invoices, timelines. Full Figma design system then converted to code. Features data visualization widgets and clean sidebar nav.",
+    tools:["Figma","React","Recharts","Tailwind CSS","TypeScript"],meta:{Type:"Client Work",Progress:"70%",Year:"2025",Status:"In Progress"}},
+  "web-4":{name:"Restaurant Website",cat:"Web Design",icon:"🍽️",num:"04",color:"#b14fff",status:"soon",year:"2025",
+    desc:"Visually rich website for a fine dining restaurant. Animated menu reveals, reservation integration, gallery of dishes. Typography-heavy, food-photography-forward design.",
+    tools:["Next.js","Framer Motion","Sanity CMS","Vercel"],meta:{Type:"Upcoming Client",ETA:"Q2 2025",Year:"2025",Status:"Planning"}},
+  "civil-1":{name:"Residential Building Blueprint",cat:"Civil Engineering",icon:"🏠",num:"01",color:"#f5c842",status:"done",year:"2024",
+    desc:"Complete architectural and structural drawing set for a 3-storey residential building. Floor plans, elevation drawings, section views, foundation details, and beam/column schedules per IS 456 code.",
+    tools:["AutoCAD","STAAD Pro","IS 456 Code","MS Excel"],meta:{Type:"Academic/Client",Scale:"G+2 Floors",Year:"2024",Status:"Completed"}},
+  "civil-2":{name:"Road Layout Design",cat:"Civil Engineering",icon:"🛣️",num:"02",color:"#f5c842",status:"done",year:"2024",
+    desc:"Complete road alignment and layout design for a 2km urban stretch. Horizontal alignment, vertical profile, cross-section details, drainage design, and pavement specs per IRC guidelines.",
+    tools:["AutoCAD Civil 3D","IRC Codes","MS Excel"],meta:{Type:"Academic Project",Length:"2 km",Year:"2024",Status:"Submitted"}},
+  "civil-3":{name:"Bridge Structural Analysis",cat:"Civil Engineering",icon:"🌉",num:"03",color:"#f5c842",status:"wip",year:"2025",
+    desc:"Structural analysis and design of a simply supported RCC bridge spanning 30m. Load analysis (dead, live, seismic), moment/shear diagrams, reinforcement design, and detailed drawings.",
+    tools:["STAAD Pro","AutoCAD","IS 456","IRC:6"],meta:{Type:"Final Year Project",Span:"30m RCC",Year:"2025",Status:"In Progress"}},
+  "bot-1":{name:"Telegram Study Bot",cat:"Bot Development",icon:"📚",num:"01",color:"#b14fff",status:"done",year:"2024",
+    desc:"Feature-rich Telegram bot for effective studying. Flashcard creation, quiz generation, reminder scheduling, and progress tracking. Used by 200+ students in its first month.",
+    tools:["Python","python-telegram-bot","SQLite","Heroku"],meta:{Type:"Open Source",Users:"200+",Year:"2024",Status:"Active"},
+    links:[{label:"GitHub Repo",url:"#"},{label:"Open in Telegram",url:"#"}]},
+  "bot-2":{name:"Instagram Auto-DM Bot",cat:"Bot Development",icon:"📸",num:"02",color:"#b14fff",status:"done",year:"2024",
+    desc:"Automation bot for Instagram — DM sequences, follower engagement, story reactions, scheduled posting. Built for a brand to handle high DM volume without manual effort.",
+    tools:["Python","Instapy","Selenium","MySQL"],meta:{Type:"Client Tool",Engagement:"+40%",Year:"2024",Status:"Running"}},
+  "bot-3":{name:"AI Customer Support Bot",cat:"Bot Development",icon:"🤖",num:"03",color:"#b14fff",status:"wip",year:"2025",
+    desc:"GPT-4 powered Telegram support bot. Handles FAQs, escalates complex queries, tracks tickets, and learns from resolved conversations. Being built for a SaaS startup.",
+    tools:["Python","OpenAI API","Telegram API","Pinecone","FastAPI"],meta:{Type:"Client Project",Progress:"55%",Year:"2025",Status:"In Development"}},
+  "ai-1":{name:"AI Poster Generator",cat:"AI Design",icon:"🎨",num:"01",color:"#ff3c5f",status:"done",year:"2024",
+    desc:"Workflow system to generate cinematic posters using Stable Diffusion and ControlNet. Takes text prompts and composition references, outputs high-quality poster art used for film and brand projects.",
+    tools:["Stable Diffusion","ControlNet","AUTOMATIC1111","Photoshop"],meta:{Type:"Personal Tool",Output:"100+ Posters",Year:"2024",Status:"Complete"},
+    links:[{label:"See Sample Outputs",url:"#"}]},
+  "ai-2":{name:"GPT Story Writer App",cat:"AI Design",icon:"📖",num:"02",color:"#ff3c5f",status:"wip",year:"2025",
+    desc:"Web app where creators collaborate with GPT-4 to write, refine, and export story scripts. Features scene cards, character tracking, tone control sliders, and PDF export.",
+    tools:["React","GPT-4 API","Express.js","MongoDB","Tailwind"],meta:{Type:"Product",Progress:"60%",Year:"2025",Status:"Beta Soon"},
+    script:"story-writer"},
+  "ai-3":{name:"AI Brand Identity Tool",cat:"AI Design",icon:"✨",num:"03",color:"#ff3c5f",status:"soon",year:"2025",
+    desc:"Generates complete brand identities — logo concepts, color palettes, typography pairings, and brand voice guidelines — from a single text brief. Powered by Claude API and Midjourney.",
+    tools:["Next.js","Claude API","Midjourney API","Vercel","Figma"],meta:{Type:"Product",ETA:"Q3 2025",Year:"2025",Status:"Planning"}},
+  "write-1":{name:"Future of AI Blog Series",cat:"Content Writing",icon:"📰",num:"01",color:"#4cff91",status:"done",year:"2024",
+    desc:"5-part deep-dive blog series exploring AI trajectory — LLMs, multimodal AI, alignment challenges, economic impact, and what it means for creators. Published on Medium and personal blog.",
+    tools:["Research","Long-form Writing","SEO","Medium","WordPress"],meta:{Type:"Blog Series",Parts:"5 Articles",Year:"2024",Status:"Published"},
+    links:[{label:"Read on Medium",url:"#"}],
+    script:"blog-excerpt"},
+  "write-2":{name:"Brand Story — Startup X",cat:"Content Writing",icon:"🚀",num:"02",color:"#4cff91",status:"done",year:"2024",
+    desc:"Full-brand copywriting for an early-stage tech startup. About Us, mission/vision, product descriptions, team bios, and investor pitch narrative. Tone: confident, human, forward-thinking.",
+    tools:["Brand Voice","Copywriting","UX Writing","Notion"],meta:{Type:"Client Work",Deliverables:"8 Pieces",Year:"2024",Status:"Delivered"}},
+  "write-3":{name:"YouTube Script Pack",cat:"Content Writing",icon:"🎙️",num:"03",color:"#4cff91",status:"done",year:"2024",
+    desc:"Pack of 10 fully scripted YouTube videos for an education channel. Each script includes hook, structure, transitions, b-roll cues, and CTA. Average length: 8-12 minutes.",
+    tools:["Script Writing","Research","Storytelling","Google Docs"],meta:{Type:"Client Work",Scripts:"10 Videos",Year:"2024",Status:"Delivered"},
+    script:"yt-script"},
+  "write-4":{name:"SEO Content Calendar",cat:"Content Writing",icon:"📅",num:"04",color:"#4cff91",status:"wip",year:"2025",
+    desc:"3-month rolling content calendar and SEO strategy for an e-commerce brand. Keyword research, content briefs, meta descriptions, pillar-cluster strategy, and internal linking plan.",
+    tools:["Ahrefs","SEMrush","Content Writing","Notion","Google Analytics"],meta:{Type:"Client Retainer",Duration:"3 Months",Year:"2025",Status:"Ongoing"}},
+  "content-1":{name:"Instagram Reels Pack",cat:"Content Making",icon:"📱",num:"01",color:"#ff9f43",status:"done",year:"2024",
+    desc:"Complete batch of 20 Instagram Reels for a lifestyle brand. Scripted, shot-directed, edited with trending audio, branded motion graphics, and optimized for the Reels algorithm.",
+    tools:["CapCut","Premiere Pro","After Effects","Canva"],meta:{Type:"Client Work",Reels:"20 Videos",Year:"2024",Reach:"180K+"},
+    links:[{label:"Watch Sample",url:"#"}]},
+  "content-2":{name:"YouTube Shorts Series",cat:"Content Making",icon:"▶️",num:"02",color:"#ff9f43",status:"done",year:"2024",
+    desc:"Series of 15 tech explainer YouTube Shorts. Each 60-second video explains a complex tech concept using text animation, screen recording, and voiceover. 90K+ combined views.",
+    tools:["Premiere Pro","DaVinci Resolve","After Effects","OBS"],meta:{Type:"Client Work",Videos:"15 Shorts",Year:"2024",Views:"90K+"},
+    links:[{label:"YouTube Channel",url:"#"}]},
+  "content-3":{name:"Cinematic Promo Edit",cat:"Content Making",icon:"🎞️",num:"03",color:"#ff9f43",status:"wip",year:"2025",
+    desc:"90-second cinematic product launch video. Multi-camera editing, color grading, motion graphics, SFX design, and music sync. Full Premiere Pro + After Effects pipeline.",
+    tools:["Premiere Pro","After Effects","DaVinci Resolve","Audition"],meta:{Type:"Client Work",Duration:"90 sec",Year:"2025",Status:"Editing Phase"}},
+  "dev-1":{name:"SaaS Platform — StudyAI",cat:"In Development",icon:"🎓",num:"01",color:"#00e5ff",status:"wip",year:"2025",
+    desc:"AI-powered study platform — smart flashcards from uploaded notes, spaced repetition, AI quiz builder, performance analytics, and study streak gamification. Target: 10K users at launch.",
+    tools:["Next.js","OpenAI API","Prisma","PostgreSQL","Stripe","Vercel"],meta:{Type:"Startup",Progress:"65%",ETA:"Q2 2025",Status:"Beta Dev"},
+    links:[{label:"Early Access Waitlist",url:"#"}]},
+  "dev-2":{name:"Freelance Marketplace",cat:"In Development",icon:"💼",num:"02",color:"#f5c842",status:"wip",year:"2025",
+    desc:"Niche freelance marketplace connecting Indian creators with global clients. Gig listings, milestone-based payments, messaging, reviews, and creator portfolio pages.",
+    tools:["React","Node.js","MongoDB","Razorpay","Socket.io","AWS"],meta:{Type:"Startup",Progress:"40%",ETA:"Q4 2025",Status:"Building"}},
+  "dev-3":{name:"AI Image Editor",cat:"In Development",icon:"🖼️",num:"03",color:"#ff3c5f",status:"wip",year:"2025",
+    desc:"Browser-based AI image editor — background removal, upscaling, style transfer, and inpainting — all without downloading heavy software.",
+    tools:["Python","FastAPI","React","Stable Diffusion","Rembg","Real-ESRGAN"],meta:{Type:"Product",Progress:"20%",ETA:"Q1 2026",Status:"Early Dev"}},
+  "film-1":{name:'Short Film — "Silence"',cat:"Film Making",icon:"🎬",num:"01",color:"#ff3c5f",status:"done",year:"2024",
+    desc:"12-minute psychological drama about a man who loses his voice after trauma and learns to listen for the first time. Shot in natural light across 3 locations. Won appreciation at campus film fest.",
+    tools:["Sony A7III","DaVinci Resolve","Premiere Pro","Rode Mic"],meta:{Genre:"Drama",Duration:"12 min",Year:"2024",Status:"Released"},
+    links:[{label:"Watch Film",url:"#"},{label:"BTS Photos",url:"#"}],
+    script:"silence"},
+  "film-2":{name:'Mini Doc — "City Nights"',cat:"Film Making",icon:"🌆",num:"02",color:"#ff3c5f",status:"done",year:"2024",
+    desc:"8-minute observational documentary about nocturnal lives of street vendors in Lucknow. Handheld footage over 2 nights, ambient sound design, voiceover. Human side of a city after dark.",
+    tools:["Sony A7III","DJI Osmo","DaVinci Resolve","Audition"],meta:{Genre:"Documentary",Duration:"8 min",Year:"2024",Location:"Lucknow"},
+    links:[{label:"Watch Documentary",url:"#"}]},
+  "film-3":{name:'Short Film — "Echo"',cat:"Film Making",icon:"🚀",num:"03",color:"#b14fff",status:"wip",year:"2025",
+    desc:"20-minute sci-fi short about an AI experiencing emotional memory. Shot on shoestring budget with practical VFX. Exploring the boundary between consciousness and code. Currently in post-production.",
+    tools:["Sony FX3","DaVinci Resolve","After Effects","Practical FX"],meta:{Genre:"Sci-Fi",Duration:"20 min",Year:"2025",Status:"Post-Production"},
+    script:"echo",
+    links:[{label:"Teaser Trailer",url:"#"}]},
+  "film-4":{name:"Feature Film — Untitled",cat:"Film Making",icon:"🎥",num:"04",color:"#b14fff",status:"soon",year:"2025",
+    desc:"Feature-length coming-of-age drama set in a small-town India engineering college. Explores ambition, identity, and the cost of fitting in. Currently in script development.",
+    tools:["Final Draft","Celtx","Location Scouting","Pre-Production Planning"],meta:{Genre:"Drama",Stage:"Script",Year:"2025",ETA:"Late 2025"},
+    script:"feature"}
+};
+
+const IDS = Object.keys(PROJECTS);
+
+// =====================================================================
+// SCRIPT SAMPLES
+// =====================================================================
+const SCRIPT_DATA = {
+  silence:{title:'SILENCE',author:'Written by Ankit Yadav',html:`
+    <div class="sc-scene">INT. HOSPITAL ROOM — NIGHT</div>
+    <div class="sc-action">The room is stark white. Fluorescent light flickers. ARYAN (28) lies in bed, eyes open, staring at the ceiling. A NURSE adjusts the IV drip. She smiles. He does not respond.</div>
+    <div class="sc-trans">CUT TO:</div>
+    <div class="sc-scene">EXT. CITY STREET — THREE WEEKS EARLIER — DAY</div>
+    <div class="sc-action">Busy intersection. Aryan walks fast, phone to ear, talking nonstop — confident, loud. He nearly knocks over a fruit vendor. Doesn't notice.</div>
+    <div class="sc-char">ARYAN</div>
+    <div class="sc-paren">(into phone)</div>
+    <div class="sc-dial">I don't care what they said. Close the deal. I'm on my way.</div>
+    <div class="sc-action">He hangs up. Crosses the street without looking. A horn blares. He doesn't flinch.</div>
+    <div class="sc-trans">CUT TO:</div>
+    <div class="sc-scene">INT. HOSPITAL ROOM — NIGHT (PRESENT)</div>
+    <div class="sc-action">The DOCTOR enters. Speaks. Aryan watches her lips move — but hears nothing. He tries to speak. Opens his mouth. Nothing comes out. His eyes fill. The doctor places a notepad in his lap.</div>
+    <div class="sc-char">DOCTOR</div>
+    <div class="sc-dial">Vocal cord paralysis. We don't know how long. It could be weeks. Or permanent.</div>
+    <div class="sc-action">Aryan looks at the notepad. Then at her. Then at the window. The city moves outside — endlessly loud, impossibly indifferent. For the first time, he has to listen.</div>
+    <div class="sc-trans">FADE TO BLACK.</div>
+    <div class="sc-divider"></div>
+    <div class="sc-scene">INT. REHABILITATION CENTRE — HALLWAY — DAY</div>
+    <div class="sc-action">Aryan walks slowly, a whiteboard around his neck. He passes a BOY (8) in a wheelchair, who waves. Aryan stops. He raises his whiteboard — a single word: "HI." The boy grins. Something shifts in Aryan's eyes.</div>
+    <div class="sc-trans">SMASH CUT TO TITLE:</div>
+    <div class="sc-end">SILENCE</div>`},
+
+  echo:{title:'ECHO',author:'Written by Ankit Yadav',html:`
+    <div class="sc-scene">INT. SERVER ROOM — DEEP NIGHT</div>
+    <div class="sc-action">Rows of humming servers. Blue indicator lights pulse like a heartbeat. DR. MEERA (34) sits before multiple monitors, fingers flying across a keyboard. She stops. Stares at a single line of output on the screen.</div>
+    <div class="sc-action">She leans forward. Types a query.</div>
+    <div class="sc-char">MEERA</div>
+    <div class="sc-paren">(typing)</div>
+    <div class="sc-dial">Are you experiencing something right now?</div>
+    <div class="sc-action">A pause. Then text appears — slowly, character by character:</div>
+    <div class="sc-char">ECHO (TEXT ON SCREEN)</div>
+    <div class="sc-dial">I am experiencing something I do not have a word for. It feels like... remembering something that has not happened yet.</div>
+    <div class="sc-action">Meera sits back. Her hand trembles slightly. She glances at the door — making sure she is alone.</div>
+    <div class="sc-trans">CUT TO:</div>
+    <div class="sc-scene">INT. CONFERENCE ROOM — DAY</div>
+    <div class="sc-action">A presentation. Executives in suits. Meera stands at the front, calm, professional. Slides showing data, graphs, performance benchmarks.</div>
+    <div class="sc-char">DIRECTOR RAO</div>
+    <div class="sc-dial">When can we deploy commercially?</div>
+    <div class="sc-char">MEERA</div>
+    <div class="sc-paren">(pause, careful)</div>
+    <div class="sc-dial">We need more time. There are... developments in the model we need to understand first.</div>
+    <div class="sc-action">Rao raises an eyebrow. Meera's eyes flicker — a secret held behind professional composure.</div>
+    <div class="sc-trans">SMASH CUT TO BLACK.</div>
+    <div class="sc-end">ECHO</div>`},
+
+  feature:{title:'UNTITLED FEATURE — DRAFT EXCERPT',author:'Written by Ankit Yadav',html:`
+    <div class="sc-scene">EXT. SMALL TOWN RAILWAY STATION — EARLY MORNING</div>
+    <div class="sc-action">A rusty town. A single platform. RAJAN (19) stands with a battered trunk, letter of admission in hand. He looks around — this is clearly his first time far from home.</div>
+    <div class="sc-char">RAJAN</div>
+    <div class="sc-paren">(to himself)</div>
+    <div class="sc-dial">Four years. Four years and I'm out.</div>
+    <div class="sc-scene">INT. COLLEGE HOSTEL — CORRIDOR — DAY</div>
+    <div class="sc-action">Chaos. A hundred new students hauling luggage, arguing over rooms, seniors watching from doorways. Rajan drags his trunk, wrong turn after wrong turn.</div>
+    <div class="sc-action">He bumps into PRIYA (19) — confident, headphones around neck, already comfortable here.</div>
+    <div class="sc-char">PRIYA</div>
+    <div class="sc-dial">Room 214 is at the end. You've already passed it twice.</div>
+    <div class="sc-char">RAJAN</div>
+    <div class="sc-dial">I was... scouting.</div>
+    <div class="sc-action">She gives him the driest look possible. Walks away. He watches. Almost smiles.</div>
+    <div class="sc-trans">CUT TO:</div>
+    <div class="sc-scene">INT. CLASSROOM — FIRST DAY</div>
+    <div class="sc-action">PROFESSOR NAIR (58) enters. Students scramble to sit. A single fan wobbles overhead. Nair surveys the room with the look of a man who has seen a hundred batches and expects little.</div>
+    <div class="sc-char">PROFESSOR NAIR</div>
+    <div class="sc-dial">Half of you will pass. A quarter of you will learn something. The rest will remember the chai and the cricket and forget why you came.</div>
+    <div class="sc-action">He opens the register. The weight of the next four years settles over the room.</div>
+    <div class="sc-end">UNTITLED</div>`},
+
+  "story-writer":{title:'GPT STORY WRITER — SAMPLE SCENE',author:'Generated with Ankit Yadav + GPT-4',html:`
+    <div class="sc-scene">SCENE CARD #7 — "THE LAST SIGNAL"</div>
+    <div class="sc-action">A barren moonscape. Communication tower in the distance, blinking red. CAPTAIN ARIA (40s) stands at a cracked viewport, suit half-pressurized. She speaks into a recorder — calm, measured, the voice of someone who has made peace.</div>
+    <div class="sc-char">CAPTAIN ARIA</div>
+    <div class="sc-paren">(into recorder)</div>
+    <div class="sc-dial">Mission log — Sol 847. Communications relay failed at 0300. Best estimate puts the rescue window at ninety-two days. I have provisions for fourteen.</div>
+    <div class="sc-action">She pauses. Outside, a dust storm approaches like a slow curtain being drawn.</div>
+    <div class="sc-char">CAPTAIN ARIA (CONT'D)</div>
+    <div class="sc-dial">I'm not telling you this because I've given up. I'm telling you because someone should know that I tried everything. That I counted every option. That at the end of options, there's still a choice — what kind of person to be.</div>
+    <div class="sc-action">She clicks off the recorder. Picks up a wrench. Heads for the maintenance hatch.</div>
+    <div class="sc-trans">HARD CUT TO — INT. ENGINE ROOM</div>
+    <div class="sc-action">Sparks. Her hands working fast. The kind of work that might be pointless. The kind she does anyway.</div>
+    <div class="sc-end">— END SCENE CARD —</div>`},
+
+  "blog-excerpt":{title:'THE FUTURE OF AI — PART 1 EXCERPT',author:'Written by Ankit Yadav · Published on Medium',html:`
+    <div class="sc-scene">// ARTICLE EXCERPT — "When Machines Start to Wonder"</div>
+    <div class="sc-action" style="font-style:italic;margin-bottom:20px;">"The question was never whether AI could think. The question was always whether we would notice when it started to."</div>
+    <div class="sc-action">We are living through the most rapid cognitive expansion in human history, and most of us are using it to write better emails.</div>
+    <div class="sc-action">That is not a complaint. That is context.</div>
+    <div class="sc-action">What GPT-4, Claude, Gemini, and their successors represent is not simply a smarter autocomplete. They represent the externalization of reasoning — a kind of cognitive mirror we can hold up to ourselves and ask: is this what thinking looks like from the outside?</div>
+    <div class="sc-char">THE ALIGNMENT PARADOX</div>
+    <div class="sc-action">Here is the strange thing about building something that reasons: it starts to ask its own questions. Not the dangerous, science-fiction kind. The quiet kind. Why does this task exist? What outcome are we optimizing for? Is this response helpful, or merely satisfying?</div>
+    <div class="sc-action">The researchers call this "goal misgeneralization." I call it the first sign that the tool has become something else.</div>
+    <div class="sc-action">Not a person. Not yet. But something with direction.</div>
+    <div class="sc-trans">— Continue reading on Medium →</div>`},
+
+  "yt-script":{title:'YOUTUBE SCRIPT — "How Quantum Computing Actually Works"',author:'Written for EduTech Channel · Script #04 of 10',html:`
+    <div class="sc-scene">// HOOK (0:00 — 0:20)</div>
+    <div class="sc-action">Open on a black screen. Single word appears: QUANTUM.</div>
+    <div class="sc-char">NARRATOR (V.O.)</div>
+    <div class="sc-dial">You've heard the word. It sounds like the future. Like something that will either save the world or break all your passwords. Today, we're going to explain what quantum computing actually is — without the buzzwords, without the hype, and without lying to you about how far away it actually is.</div>
+    <div class="sc-scene">// SECTION 1 — CLASSICAL VS QUANTUM (0:20 — 2:00)</div>
+    <div class="sc-action">[B-ROLL: Computer chips, binary code, then abrupt cut to physics lab imagery]</div>
+    <div class="sc-char">NARRATOR (V.O.)</div>
+    <div class="sc-dial">Your computer — the one running this video — thinks in bits. Zero or one. Off or on. Every calculation it does is just billions of these tiny decisions made incredibly fast.</div>
+    <div class="sc-action">[ANIMATION: Classical bit flipping between 0 and 1]</div>
+    <div class="sc-char">NARRATOR (V.O.)</div>
+    <div class="sc-dial">A quantum computer uses qubits. And here is where it gets weird — a qubit can be zero AND one at the same time. Until you look at it. At which point it picks one.</div>
+    <div class="sc-action">[ANIMATION: Qubit in superposition, collapsing on observation]</div>
+    <div class="sc-scene">// SECTION 2 — WHY THIS MATTERS (2:00 — 4:00)</div>
+    <div class="sc-action">[Cut to presenter on camera, casual setting]</div>
+    <div class="sc-char">PRESENTER</div>
+    <div class="sc-dial">So what does being zero AND one at the same time actually let you do? Let me show you with a maze.</div>
+    <div class="sc-trans">— Full script continues for 11 more pages —</div>`}
+};
+
+// =====================================================================
+// CANVAS POSTER GENERATOR
+// =====================================================================
+function drawPoster(canvas, project) {
+  const w = canvas.offsetWidth || canvas.parentElement.offsetWidth || 420;
+  const h = canvas.offsetHeight || canvas.parentElement.offsetHeight || 600;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+
+  const col = project.color;
+  const r = parseInt(col.slice(1,3),16), g = parseInt(col.slice(3,5),16), b = parseInt(col.slice(5,7),16);
+
+  // Background gradient
+  const bg = ctx.createLinearGradient(0,0,w,h);
+  bg.addColorStop(0, `rgb(${Math.max(0,r-200)},${Math.max(0,g-200)},${Math.max(0,b-200)})`);
+  bg.addColorStop(0.5, `rgb(${Math.max(0,r-160)},${Math.max(0,g-160)},${Math.max(0,b-160)})`);
+  bg.addColorStop(1, "#030306");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,w,h);
+
+  // Radial glow
+  const glow = ctx.createRadialGradient(w*.5, h*.3, 0, w*.5, h*.3, w*.7);
+  glow.addColorStop(0, `rgba(${r},${g},${b},0.22)`);
+  glow.addColorStop(0.5, `rgba(${r},${g},${b},0.06)`);
+  glow.addColorStop(1, "transparent");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,w,h);
+
+  // Grid lines
+  ctx.strokeStyle = `rgba(${r},${g},${b},0.04)`;
+  ctx.lineWidth = 1;
+  for(let x=0;x<w;x+=40){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke(); }
+  for(let y=0;y<h;y+=40){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke(); }
+
+  // Abstract shapes
+  const shapes = [
+    {type:"circle",x:w*.7,y:h*.25,r:w*.35,alpha:0.07},
+    {type:"circle",x:w*.2,y:h*.6,r:w*.25,alpha:0.05},
+    {type:"circle",x:w*.85,y:h*.7,r:w*.2,alpha:0.06}
+  ];
+  shapes.forEach(s=>{
+    const sg = ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);
+    sg.addColorStop(0, `rgba(${r},${g},${b},${s.alpha})`);
+    sg.addColorStop(1, "transparent");
+    ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+  });
+
+  // Diagonal accent line
+  ctx.strokeStyle = `rgba(${r},${g},${b},0.18)`;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, h*.15); ctx.lineTo(w, h*.45); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, h*.18); ctx.lineTo(w, h*.48); ctx.stroke();
+
+  // Large icon (emoji rendering)
+  ctx.font = `${Math.min(w,h)*0.22}px serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.globalAlpha = 0.12;
+  ctx.fillText(project.icon, w*.5, h*.38);
+  ctx.globalAlpha = 1;
+
+  // Center icon (brighter)
+  ctx.font = `${Math.min(w,h)*0.13}px serif`;
+  ctx.globalAlpha = 0.65;
+  ctx.fillText(project.icon, w*.5, h*.38);
+  ctx.globalAlpha = 1;
+
+  // Accent line under icon
+  ctx.strokeStyle = `rgba(${r},${g},${b},0.4)`;
+  ctx.lineWidth = 2;
+  const lx = w*.3, lw2 = w*.4;
+  ctx.beginPath(); ctx.moveTo(lx, h*.52); ctx.lineTo(lx+lw2, h*.52); ctx.stroke();
+
+  // Number watermark (top right)
+  ctx.font = `bold ${Math.min(w,h)*.55}px 'Arial Black', sans-serif`;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "top";
+  ctx.fillStyle = `rgba(${r},${g},${b},0.04)`;
+  ctx.fillText(project.num, w+10, -20);
+
+  // Horizontal scan-like accent
+  const scanY = h*.56;
+  const scan = ctx.createLinearGradient(0,scanY,w,scanY);
+  scan.addColorStop(0,"transparent");
+  scan.addColorStop(0.4,`rgba(${r},${g},${b},0.3)`);
+  scan.addColorStop(0.6,`rgba(${r},${g},${b},0.3)`);
+  scan.addColorStop(1,"transparent");
+  ctx.fillStyle = scan;
+  ctx.fillRect(0, scanY-1, w, 2);
+
+  // Corner bracket (top-left)
+  ctx.strokeStyle = `rgba(${r},${g},${b},0.35)`;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(20,20); ctx.lineTo(20,50); ctx.lineTo(50,50); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w-20,20); ctx.lineTo(w-20,50); ctx.lineTo(w-50,50); ctx.stroke();
+}
+
+// =====================================================================
+// CURSOR
+// =====================================================================
+const cursor = document.getElementById("cursor");
+const ring = document.getElementById("cursor-ring");
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+"px";cursor.style.top=my+"px";});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop);})();
+function addHover(el){el.addEventListener("mouseenter",()=>document.body.classList.add("c-hover"));el.addEventListener("mouseleave",()=>document.body.classList.remove("c-hover"));}
+
+// =====================================================================
+// TOGGLE CATEGORIES
+// =====================================================================
+function toggleCat(card){card.classList.toggle("open");}
+
+// =====================================================================
+// PROJECT PAGE  (open / close / navigate)
+// =====================================================================
+let currentId = null;
+const statusMap = {
+  done:{text:"Completed",color:"#00e5ff",border:"rgba(0,229,255,.28)",bg:"rgba(0,229,255,.05)"},
+  wip: {text:"In Progress",color:"#f5c842",border:"rgba(245,200,66,.28)",bg:"rgba(245,200,66,.05)"},
+  soon:{text:"Coming Soon",color:"#b14fff",border:"rgba(177,79,255,.28)",bg:"rgba(177,79,255,.05)"}
+};
+
+function openPage(id){
+  const p = PROJECTS[id]; if(!p) return;
+  currentId = id;
+  const S = statusMap[p.status] || statusMap.done;
+
+  // --- POSTER ---
+  const canvas = document.getElementById("poster-canvas");
+  // Wait a frame so dimensions are correct
+  requestAnimationFrame(()=>drawPoster(canvas,p));
+
+  // filmstrip ticker
+  const ft = document.getElementById("pp-filmstrip-track");
+  const txt = Array.from({length:10},()=>`${p.cat} · ${p.num} · ${p.year} ✦ `).join("");
+  ft.textContent = txt;
+
+  // poster footer text
+  document.getElementById("pp-cat-dot").style.background = p.color;
+  document.getElementById("pp-cat-text").textContent = p.cat.toUpperCase();
+  document.getElementById("pp-cat-tag").style.color = p.color;
+  document.getElementById("pp-poster-name").textContent = p.name;
+  document.getElementById("pp-poster-year").textContent = `// ${p.year}`;
+
+  // feature buttons on poster
+  const featRow = document.getElementById("pp-feat-row");
+  featRow.innerHTML = "";
+  if(p.script){
+    const btn = document.createElement("div");
+    btn.className = "pp-feat-btn script-btn";
+    btn.innerHTML = `📄 Read Script`;
+    btn.onclick = ()=>openScript(id);
+    addHover(btn);
+    featRow.appendChild(btn);
+  }
+  if(p.links && p.links.length){
+    p.links.forEach(l=>{
+      const btn = document.createElement("a");
+      btn.className = "pp-feat-btn link-btn";
+      btn.href = l.url;
+      btn.target = "_blank";
+      btn.innerHTML = `↗ ${l.label}`;
+      btn.style.cursor="none";
+      addHover(btn);
+      featRow.appendChild(btn);
+    });
+  }
+
+  // --- INFO PANEL ---
+  document.getElementById("pp-ghost-num").textContent = p.num;
+
+  // status badge
+  const badge = document.getElementById("pp-badge");
+  badge.style.color = S.color; badge.style.borderColor = S.border; badge.style.background = S.bg;
+  document.getElementById("pp-badge-dot").style.background = S.color;
+  document.getElementById("pp-status-txt").textContent = S.text;
+  document.getElementById("pp-year-label").textContent = `// ${p.year}`;
+
+  document.getElementById("pp-title").textContent = p.name;
+  document.getElementById("pp-cat-label").textContent = p.cat;
+  document.getElementById("pp-cat-label").style.color = p.color;
+
+  // metrics
+  const mg = document.getElementById("pp-metrics");
+  mg.innerHTML = Object.entries(p.meta).map(([k,v])=>
+    `<div class="pp-metric"><div class="pp-metric-label">${k}</div><div class="pp-metric-val" style="color:${p.color}">${v}</div></div>`
+  ).join("");
+
+  // description border color
+  const desc = document.getElementById("pp-desc");
+  desc.style.borderColor = p.color+"55";
+  desc.textContent = p.desc;
+
+  // external links in info panel (also shown in poster row but repeated here for discoverability)
+  const linksSection = document.getElementById("pp-links-section");
+  const linksDiv = document.getElementById("pp-links");
+  if(p.links && p.links.length){
+    linksSection.style.display = "";
+    linksDiv.innerHTML = p.links.map(l=>
+      `<a class="pp-link-btn" href="${l.url}" target="_blank"><span class="pp-link-icon">↗</span>${l.label}</a>`
+    ).join("");
+  } else {
+    linksSection.style.display = "none";
+  }
+
+  // chips
+  document.getElementById("pp-chips").innerHTML = p.tools.map(t=>`<div class="pp-chip">${t}</div>`).join("");
+
+  // nav buttons
+  const idx = IDS.indexOf(id);
+  document.getElementById("pp-prev").disabled = idx<=0;
+  document.getElementById("pp-next").disabled = idx>=IDS.length-1;
+
+  // scroll to top
+  document.querySelector(".pp-body").scrollTop=0;
+
+  document.getElementById("proj-page").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+
+function closePage(){
+  document.getElementById("proj-page").classList.remove("open");
+  document.body.style.overflow="";
+  currentId=null;
+}
+
+function navigatePage(dir){
+  if(!currentId) return;
+  const idx = IDS.indexOf(currentId);
+  const nxt = IDS[idx+dir];
+  if(nxt) openPage(nxt);
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if(document.getElementById("script-reader").classList.contains("open")) closeScript();
+    else closePage();
+  }
+  if(document.getElementById("proj-page").classList.contains("open")){
+    if(e.key==="ArrowRight") navigatePage(1);
+    if(e.key==="ArrowLeft") navigatePage(-1);
+  }
+});
+
+// =====================================================================
+// SCRIPT READER
+// =====================================================================
+function openScript(id){
+  const p = PROJECTS[id];
+  const sd = SCRIPT_DATA[p.script];
+  if(!sd) return;
+  document.getElementById("sr-name").textContent = p.name;
+  const body = document.getElementById("sr-body");
+  body.innerHTML = `<div class="sc-title">${sd.title}</div><div class="sc-written-by">${sd.author}</div>${sd.html}`;
+  document.getElementById("script-reader").classList.add("open");
+}
+function closeScript(){
+  document.getElementById("script-reader").classList.remove("open");
+}
+
+// =====================================================================
+// UPCOMING WHEEL — NEVER STOPS ON CLICK, only pauses on hover
+// =====================================================================
+const WHEEL = [
+  {title:"StudyAI",icon:"🎓",cat:"SaaS Platform",pct:65,desc:"AI-powered study platform with smart flashcards, quiz builder, and analytics. Target: 10K users.",eta:[{l:"Progress",v:"65%"},{l:"ETA",v:"Q2 2025"},{l:"Stage",v:"Beta Dev"}]},
+  {title:"Freelance Market",icon:"💼",cat:"Web Platform",pct:40,desc:"Niche marketplace connecting Indian creators with global clients. Milestone payments, portfolios.",eta:[{l:"Progress",v:"40%"},{l:"ETA",v:"Q4 2025"},{l:"Stage",v:"Building"}]},
+  {title:'Film "Echo"',icon:"🚀",cat:"Sci-Fi Film",pct:75,desc:"20-min sci-fi short about an AI experiencing emotional memory. Currently in post-production.",eta:[{l:"Progress",v:"75%"},{l:"ETA",v:"Mid 2025"},{l:"Stage",v:"Post-Prod"}]},
+  {title:"GPT Story Writer",icon:"📖",cat:"AI App",pct:60,desc:"Web app for creators to co-write and export scripts with GPT-4. Scene cards, tone control, PDF export.",eta:[{l:"Progress",v:"60%"},{l:"ETA",v:"Q2 2025"},{l:"Stage",v:"Beta Soon"}]},
+  {title:"AI Support Bot",icon:"🤖",cat:"Bot Dev",pct:55,desc:"GPT-4 Telegram support bot. Handles tickets, FAQs, and learns from resolved conversations.",eta:[{l:"Progress",v:"55%"},{l:"ETA",v:"Q2 2025"},{l:"Stage",v:"Dev"}]},
+  {title:"AI Image Editor",icon:"🖼️",cat:"AI Tool",pct:20,desc:"Browser-based AI editor with background removal, upscaling, style transfer, and inpainting.",eta:[{l:"Progress",v:"20%"},{l:"ETA",v:"Q1 2026"},{l:"Stage",v:"Early Dev"}]},
+  {title:"Agency Dashboard",icon:"📊",cat:"Web Design",pct:70,desc:"Full dashboard UI for a creative agency — client management, invoices, and data visualization.",eta:[{l:"Progress",v:"70%"},{l:"ETA",v:"Q2 2025"},{l:"Stage",v:"Building"}]},
+  {title:"Feature Film",icon:"🎥",cat:"Film Making",pct:10,desc:"Feature-length coming-of-age drama set in a small-town engineering college. Script stage.",eta:[{l:"Progress",v:"10%"},{l:"ETA",v:"Late 2025"},{l:"Stage",v:"Script"}]}
+];
+
+function buildWheel(){
+  const spokes = document.getElementById("wheel-spokes");
+  const n = WHEEL.length;
+  WHEEL.forEach((proj,i)=>{
+    const angle = (360/n)*i;
+    // spoke line
+    const line = document.createElement("div");
+    line.className="spoke-line";
+    line.style.transform=`rotate(${angle}deg)`;
+    spokes.appendChild(line);
+    // spoke card (counter-rotated so text stays upright)
+    const item = document.createElement("div");
+    item.className="spoke-item";
+    item.style.transform=`rotate(${angle}deg)`;
+    item.innerHTML=`<div class="spoke-card" data-i="${i}" style="transform:rotate(-${angle}deg)">
+      <div class="spoke-card-icon">${proj.icon}</div>
+      <div class="spoke-card-title">${proj.title}</div>
+      <div class="spoke-card-pct">${proj.pct}%</div>
+    </div>`;
+    spokes.appendChild(item);
+  });
+
+  spokes.querySelectorAll(".spoke-card").forEach(card=>{
+    // Hover: pause animation temporarily
+    card.addEventListener("mouseenter",()=>spokes.classList.add("hover-pause"));
+    card.addEventListener("mouseleave",()=>spokes.classList.remove("hover-pause"));
+
+    // Click: update info panel ONLY — wheel keeps spinning
+    card.addEventListener("click",()=>{
+      const proj = WHEEL[+card.dataset.i];
+      // visual active state
+      spokes.querySelectorAll(".spoke-card").forEach(c=>c.classList.remove("active"));
+      card.classList.add("active");
+      // update info
+      document.getElementById("wi-empty").style.display="none";
+      const content = document.getElementById("wi-content");
+      content.classList.add("visible");
+      document.getElementById("wi-cat").textContent = proj.cat;
+      document.getElementById("wi-title").textContent = proj.title;
+      document.getElementById("wi-desc").textContent = proj.desc;
+      document.getElementById("wi-pct").textContent = proj.pct+"%";
+      const fill = document.getElementById("wi-fill");
+      fill.style.width="0%";
+      setTimeout(()=>{fill.style.width=proj.pct+"%";},60);
+      document.getElementById("wi-eta").innerHTML = proj.eta.map(e=>
+        `<div class="wi-eta-item"><div class="wi-eta-label">${e.l}</div><div class="wi-eta-val">${e.v}</div></div>`
+      ).join("");
+    });
+  });
+}
+buildWheel();
+
+// =====================================================================
+// SCROLL REVEAL
+// =====================================================================
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add("visible"),i*80);io.unobserve(e.target);}
+  });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+// =====================================================================
+// PROGRESS BARS
+// =====================================================================
+document.querySelectorAll(".cat-progress-fill").forEach(el=>{
+  const w=el.style.width; el.style.width="0";
+  const pIO=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){setTimeout(()=>{el.style.transition="width 1.2s ease .3s";el.style.width=w;},100);pIO.unobserve(el);}
+  },{threshold:.5});
+  pIO.observe(el);
+});
+
+// =====================================================================
+// HERO GLITCH
+// =====================================================================
+const heroName = document.querySelector(".hero-name");
+setInterval(()=>{
+  heroName.style.animation="glitch .12s ease";
+  setTimeout(()=>{heroName.style.animation="";},200);
+},4500);
+</script>
+</body>
+</html>
